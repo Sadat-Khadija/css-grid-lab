@@ -1,0 +1,194 @@
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* nav | main | footer */
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 24px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: white;
+  font-family: system-ui, sans-serif;
+  margin: 0;
+}
+
+/* nav */
+
+.navbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* left | center | right */
+  align-items: center;
+  background-color: white;
+  padding: 0px 40px 10px 10px;
+  border: 1px solid lightgray;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-center ul {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+
+.nav-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* hero section */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* left and right split */
+  align-items: center;
+  background-color: rgb(243, 239, 239);
+  height: 700px;
+  padding: 0 4rem;
+  text-align: left;
+}
+
+.hero-content-left {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 500px;
+}
+
+.hero-image-right {
+  display: grid;
+  place-items: center;
+  height: 70%;
+  width: 80%;
+  margin-left: auto;
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 10px;
+  position: relative;
+}
+
+.circles{
+  position: absolute;
+  top: 12px;            /* distance from the top */
+  left: 12px;           /* distance from the left */
+  display: flex;
+  gap: 10px;
+  width: auto;          
+  height: auto;         
+  
+}
+
+.circles div{
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid black;
+}
+
+/* social proof */
+.social-proof {
+  display: grid;
+  text-align: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background-color: rgb(215, 213, 212);
+}
+
+.logos {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.logos div {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: black;
+  border: 2px solid black;
+}
+
+/* cta */
+.cta {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  padding: 4rem 2rem;
+  background-color: rgb(222, 211, 211);
+}
+
+.cta .email,
+.cta .password {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid lightgray;
+  border-radius: 5px;
+  width: 300px;
+  max-width: 100%;
+}
+
+.cta .btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  color: white;
+  background-color: black;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Small screens*/
+@media (max-width: 768px){
+  /* Navbar: keep logo + button, hide the center links (simple) */
+  .navbar{
+    grid-template-columns: 1fr auto;
+    padding: 0.75rem 1rem;
+  }
+  .nav-center{ display: none; }
+
+  /* Hero: stack columns and remove fixed height */
+  .hero{
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: 2rem 1rem;
+  }
+  .hero-image-right{
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* Logos: wrap into a simple 3-column grid */
+  .logos{
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .75rem;
+  }
+  .logos div{
+    width: 60px;
+    height: 60px;
+    margin-inline: auto;
+  }
+
+  /* CTA inputs full width */
+  .cta .email,
+  .cta .password{
+    width: 100%;
+  }
+}
